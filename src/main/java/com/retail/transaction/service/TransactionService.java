@@ -153,6 +153,8 @@ public class TransactionService {
                     .tenant(event.getTenant())
                     .transactionTypeCode(event.getTransactionTypeCode())
                     .mappingType(event.getMappingType())
+                    .outputFormat(event.getOutputFormat())
+                    .direction(event.getDirection())
                     .status(event.getStatus())
                     .objectName(event.getObjectName())
                     .eventType(event.getEventType())

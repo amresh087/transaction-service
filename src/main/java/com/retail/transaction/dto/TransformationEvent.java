@@ -22,6 +22,12 @@ public class TransformationEvent {
     @JsonProperty("mapping_type")
     private String mappingType;
 
+    @JsonProperty("output_format")
+    private String outputFormat;
+
+    @JsonProperty("direction")
+    private String direction;
+
     @JsonProperty("status")
     private String status;
 
@@ -86,6 +92,22 @@ public class TransformationEvent {
 
     public void setMappingType(String mappingType) {
         this.mappingType = mappingType;
+    }
+
+    public String getOutputFormat() {
+        return outputFormat;
+    }
+
+    public void setOutputFormat(String outputFormat) {
+        this.outputFormat = outputFormat;
+    }
+
+    public String getDirection() {
+        return direction;
+    }
+
+    public void setDirection(String direction) {
+        this.direction = direction;
     }
 
     public String getStatus() {
