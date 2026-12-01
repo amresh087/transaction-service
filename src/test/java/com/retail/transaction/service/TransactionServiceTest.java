@@ -18,6 +18,11 @@ class TransactionServiceTest {
     }
 
     @Test
+    void resolvesRetekTextObjectName() {
+        assertEquals("inbound/sample.txt", TransactionService.resolveXmlObjectName("sample", "retektext"));
+    }
+
+    @Test
     void rejectsUnsupportedXmlType() {
         assertThrows(IllegalArgumentException.class, () -> TransactionService.resolveXmlObjectName("sample", "unknown"));
     }

@@ -35,7 +35,7 @@ public class TransactionController {
         return transactionService.getTransactionTypes();
     }
 
-    @GetMapping(value = "/xml/{documentId}/{xmlType}", produces = MediaType.APPLICATION_XML_VALUE)
+    @GetMapping("/xml/{documentId}/{xmlType}")
     public ResponseEntity<String> getXmlByDocumentAndType(
             @PathVariable String documentId,
             @PathVariable String xmlType) {
@@ -44,9 +44,12 @@ public class TransactionController {
             if (xml == null || xml.isBlank()) {
                 return ResponseEntity.notFound().build();
             }
-            return ResponseEntity.ok(xml);
+            MediaType contentType = "retektext".equalsIgnoreCase(xmlType.trim())
+                    ? MediaType.TEXT_PLAIN
+                    : MediaType.APPLICATION_XML;
+            return ResponseEntity.ok().contentType(contentType).body(xml);
         } catch (IllegalArgumentException ex) {
-            return ResponseEntity.badRequest().body(ex.getMessage());
+            return ResponseEntity.badRequest().contentType(MediaType.TEXT_PLAIN).body(ex.getMessage());
         }
     }
 

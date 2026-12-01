@@ -271,7 +271,10 @@ public class TransactionService {
         if ("idocxml".equals(normalizedType)) {
             return "inbound/" + documentId + ".xml";
         }
-        throw new IllegalArgumentException("xmlType must be either 'edixml' or 'idocxml'");
+        if ("retektext".equals(normalizedType)) {
+            return "inbound/" + documentId + ".txt";
+        }
+        throw new IllegalArgumentException("xmlType must be 'edixml', 'idocxml', or 'retektext'");
     }
 
     private String buildEdiXmlObjectName(EdiDataEvent ediDataEvent) {
